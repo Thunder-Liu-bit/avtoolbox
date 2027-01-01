@@ -4,6 +4,10 @@
 
 **Android 8.0+** · **arm64-v8a / x86_64** · **Kotlin + Jetpack Compose**
 
+**[下载安装包 · Releases](https://github.com/Thunder-Liu-bit/avtoolbox/releases)**　·　[接手开发](HANDOFF.md)　·　[Agent 工作指南](AGENTS.md)　·　[构建与发版](RELEASING.md)
+
+在对应版本的 **Assets** 中选择 `.apk`，不要把 Source code 当作安装包。新旧签名不一致时无法直接覆盖安装，请先阅读该版本的迁移提示。
+
 ## 可以做什么？
 
 | 场景 | 工具 | 用法 |
@@ -44,7 +48,7 @@
 
 调试包位于 `app/build/outputs/apk/debug/`。64 位 ARM 手机选择 `app-arm64-v8a-debug.apk`，x86_64 模拟器选择对应的 x86_64 包。不支持仅运行 32 位应用的设备。
 
-发布构建需自行配置签名，再运行 `./gradlew assembleRelease`，产物位于 `app/build/outputs/apk/release/`。请勿提交签名密钥或口令。若新旧安装包签名不同，无法直接覆盖安装；卸载前请先备份需要保留的应用数据。
+干净的源码副本无需发布私钥即可运行 `./gradlew :app:assembleRelease`，在 `app/build/outputs/apk/release/` 生成未签名 APK。安装前需由持钥人按[发布手册](RELEASING.md)签名并校验。请勿提交密钥或口令。
 
 ## 技术实现
 

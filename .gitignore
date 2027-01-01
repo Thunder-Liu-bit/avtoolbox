@@ -13,6 +13,8 @@ captures/
 *.log
 local.properties
 # Signing and local configuration
+*.idsig
+*.pfx
 *.jks
 *.keystore
 *.p12

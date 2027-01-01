@@ -15,8 +15,8 @@ android {
         applicationId = "com.avtoolbox.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -52,7 +52,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
+            // A clean checkout builds unsigned APKs; the maintainer signs them offline.
+            if (rootProject.file("keystore.properties").isFile) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         debug {
             isMinifyEnabled = false
@@ -79,6 +82,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {
@@ -119,7 +123,7 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.6.0")
 
     // FFmpeg（维护中的 FFmpegKit continuation，LGPL，SDK35 + 16KB 页对齐）
-    // full = audio + video + https，覆盖全部 13 个功能（含 video 的 libx264）
+    // H.264 编码走 libopenh264，勿假设此依赖包含 libx264。
     implementation("dev.ffmpegkit-maintained:ffmpeg-kit-full:8.1.9")
 
     debugImplementation("androidx.compose.ui:ui-tooling")

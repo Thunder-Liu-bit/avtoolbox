@@ -129,7 +129,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = viewModel()) {
                     Text("关于本软件", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = "音视频工具箱 v0.1.0\n一个纯本地的音频与视频处理工具。所有文件均在设备本地处理，不上传服务器。",
+                        text = "音视频工具箱 v${com.avtoolbox.app.BuildConfig.VERSION_NAME}\n一个纯本地的音频与视频处理工具。所有文件均在设备本地处理，不上传服务器。\n\n原作：AVToolbox — Thunder-Liu-bit\nhttps://github.com/Thunder-Liu-bit\n署名与非商业使用许可协议：\nhttps://github.com/Thunder-Liu-bit/avtoolbox/blob/main/LICENSE",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
